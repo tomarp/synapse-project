@@ -1,9 +1,9 @@
-"""Shared paths, constants, statistics helpers, figure style and the registries of numbers quoted in the two papers.
+"""Shared paths, constants, statistics helpers, figure style and the registry of numbers quoted in the results paper.
 
-Every number in either manuscript is computed by this package from the published dataset (and, for Paper 2, the public
-data of Hedge et al., 2018) and written to the paper's ``generated/numbers.tex`` as a LaTeX macro (``\\n<Name>``);
-nothing is typed by hand. Analysis tables shared by both papers are written to ``TAB`` (outside the repository); each
-paper's report copies the tables it relies on into its own ``generated/`` folder.
+Every number in the manuscript is computed by this package from the published SYNAPSE dataset and the public replication
+dataset and written to ``generated/numbers.tex`` as a LaTeX macro (``\\n<Name>``); nothing is typed by hand. Analysis
+tables are written to ``TAB`` (outside the repository); the report copies the tables the paper relies on into
+``generated/``.
 """
 from __future__ import annotations
 
@@ -22,11 +22,10 @@ HERE = Path(__file__).resolve().parents[1]                      # <repo>/results
 OUTPUT = HERE.parents[1]                                          # project layout: output/{code,dataset,deliverables}
 BIDS = Path(os.environ.get("SYNAPSE_BIDS_ROOT", OUTPUT / "dataset" / "SYNAPSE_dataset")).resolve()
 DELIV = Path(os.environ.get("SYNAPSE_DELIVERABLES", OUTPUT / "deliverables")).resolve()
-P1 = DELIV / "04_results_P1_thermal_acoustic_physiology"         # Paper 1: skin temperature, thermal and acoustic appraisal
-P2 = DELIV / "05_results_P2_arousal_habituation"                 # Paper 2: arousal, activation and habituation
+PAPER = DELIV / "04_results_paper"                               # the single results paper
 CACHE = Path(os.environ.get("SYNAPSE_CACHE", OUTPUT.parent / ".cache" / "results_final")).resolve()
 GEN = TAB = CACHE / "tables"                                      # analysis tables shared by both papers
-FIG = P1 / "figures"                                              # reset per paper by ``use_paper``
+FIG = PAPER / "figures"
 SEED = 20261105
 
 SUBS = [f"sub-P{i:02d}" for i in range(1, 11)]
@@ -87,12 +86,6 @@ def style() -> None:
         "savefig.facecolor": "white", "mathtext.fontset": "custom", "mathtext.rm": "Arial",
         "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold", "mathtext.default": "regular",
     })
-
-
-def use_paper(paper: Path) -> None:
-    """Direct figure output to one paper's ``figures/`` folder."""
-    global FIG
-    FIG = paper / "figures"
 
 
 def save(fig: plt.Figure, name: str) -> None:
@@ -211,4 +204,4 @@ class Numbers:
             + "".join(f"\\newcommand{{\\n{k}}}{{{v}}}\n" for k, v in sorted(self.values.items())))
 
 
-NUM1, NUM2 = Numbers(P1), Numbers(P2)
+NUM = Numbers(PAPER)
