@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use material from this repository, please cite the dataset and its Data Descriptor."
 type: software
-title: "SYNAPSE study: code and materials"
+title: "SYNAPSE project: code and materials"
 authors:
   - family-names: Tomar
     given-names: Puneet
     orcid: "https://orcid.org/0000-0002-5168-5471"
     affiliation: "Environmental Applied Physics Lab at CIRIAF, Department of Engineering, University of Perugia; Department of Environmental and Resource Engineering, Technical University of Denmark"
-repository-code: "https://github.com/tomarp/synapse-study"
+repository-code: "https://github.com/tomarp/synapse-project"
 license: MIT
 keywords:
   - indoor environmental quality
