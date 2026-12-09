@@ -1,6 +1,35 @@
-.venv/
+# What is NOT published on GitHub
+# ------------------------------------------------------------------
+# Everything below stays on the local machine. The rest of this folder
+# (code, docs, each study's code and plans) is the public repository
+# github.com/tomarp/synapse-project.
+
+# Participant data: raw recordings and the curated dataset.
+# The dataset is published on Zenodo (doi:10.5281/zenodo.23458777);
+# only the description data/README.md is in the repository.
+/data/*
+!/data/README.md
+
+# Each study's manuscript: LaTeX sources, generated numbers and figures,
+# submission packages (under review / copyright).
+/studies/*/manuscript/
+
+# The experiment platform is its own repository: github.com/tomarp/synapse-platform
+/platform/
+
+# Private administration, restricted files and old material.
+/admin/
+/archive/
+
+# Rebuildable caches, Python environments, editor settings.
+/.cache/
+/.venv*/
+/.claude/
 cache/
 __pycache__/
 .pytest_cache/
-.DS_Store
 *.pyc
+
+# Build products and OS files.
+/docs/protocol/*.docx
+.DS_Store
