@@ -79,7 +79,8 @@ class Numbers:
         key = re.sub(r"\d", lambda m: self.DIGITS[int(m.group())], key)
         if not re.fullmatch(r"[A-Za-z]+", key):
             raise ValueError(f"macro names must be letters only: {key}")
-        self.values[key] = fmt.format(value) if not isinstance(value, str) else value
+        s = fmt.format(value) if not isinstance(value, str) else value
+        self.values[key] = "\\ensuremath{-}" + s[1:] if s.startswith("-") else s      # a minus sign, in text or math
 
     def write(self) -> None:
         GEN.mkdir(parents=True, exist_ok=True)

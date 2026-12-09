@@ -69,20 +69,29 @@ def make() -> None:
     ax = fig.add_subplot(gs[1, :])
     forms = pd.concat([tsv(f.relative_to(BIDS)).assign(form=f.name[:2]) for f in sorted(BIDS.glob("phenotype/T[123]_*_session?.tsv"))])
     meta = json.loads((BIDS / "phenotype" / "T1_ieq_sessionA.json").read_text())
-    cmap = plt.get_cmap("RdBu_r")
+    # colours follow what each scale measures: cold-hot (thermal sensation), bright-dark (light), and negative-positive
+    # (satisfaction, air quality, acoustics; brown to teal)
+    from matplotlib.colors import LinearSegmentedColormap, to_rgb
+    cmaps = {"thermal_sensation": plt.get_cmap("RdBu_r"),
+             "light_assessment": LinearSegmentedColormap.from_list("light", ["#D99A00", "#F3D58A", "#EDEDED", "#A6A6A6",
+                                                                              "#5E5E5E"])}
     for i, (item, lab) in enumerate(IEQ):
         levels = meta[f"{item}_code"]["Levels"]
         k = len(levels)
+        cmap = cmaps.get(item, plt.get_cmap("BrBG"))
         counts = forms[f"{item}_code"].value_counts().reindex(range(1, k + 1), fill_value=0)
         frac = counts / counts.sum()
         left = 0.0
         for code, fv in frac.items():
-            col = cmap(0.1 + 0.8 * (code - 1) / (k - 1))
+            x_ = (code - 1) / (k - 1)
+            col = cmap(x_ if item == "light_assessment" else 0.1 + 0.8 * x_)
             ax.barh(i, fv, left=left, color=col, ec="white", lw=0.3, height=0.72)
             if fv >= 0.06:
+                lum = np.dot(to_rgb(col), [0.299, 0.587, 0.114])
                 ax.text(left + fv / 2, i, levels[str(code)].split(": ", 1)[1].replace("Slightly ", "Sl. ")
                         .replace("Very ", "V. ").replace("satisfied", "sat.").replace("dissatisfied", "dissat.")
-                        .replace("acceptable", "acc."), ha="center", va="center", fontsize=4.2)
+                        .replace("acceptable", "acc."), ha="center", va="center", fontsize=4.2,
+                        color="white" if lum < 0.45 else "black")
             left += fv
     ax.set_yticks(range(len(IEQ)), [l for _, l in IEQ], fontsize=5.5)
     ax.invert_yaxis()

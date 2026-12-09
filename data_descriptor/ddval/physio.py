@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy.signal import butter, find_peaks, sosfiltfilt
 
-from .common import GEN, SESSIONS, physio, session_window, vendor
+from .common import GEN, SESSIONS, physio, session_window, sessions, timeline, vendor
 
 SENTINEL = 2096920          # raw ADC value marking saturated/invalid PPG samples (see the PPG sidecars)
 CHANNEL = "ppg_green_ch0"
@@ -67,3 +67,61 @@ def wrist_coverage() -> pd.DataFrame:
         valid = (w[CHANNEL].abs() < SENTINEL).sum()
         rows.append({"participant_id": sub, "session_id": ses, "ppg_coverage": min(1.0, valid / ((t1 - t0) * p.attrs["fs"]))})
     return pd.DataFrame(rows)
+
+
+PHASES = ("baseline", "T1", "round1", "T2", "round2", "T3")
+
+
+def _signflip_p(x: np.ndarray) -> float:
+    """Exact two-sided sign-flip test of a zero mean over all 2^n sign assignments."""
+    x = np.asarray(x, float)
+    signs = 1 - 2 * ((np.arange(2 ** len(x))[:, None] >> np.arange(len(x))) & 1)
+    return float(np.mean(np.abs(signs @ x) >= abs(x.sum()) - 1e-12))
+
+
+def _signflip_ci(x: np.ndarray, level: float = 0.95, grid: int = 801) -> tuple[float, float]:
+    """Interval for the mean by inverting the exact sign-flip test (all shifts that the test does not reject)."""
+    x = np.asarray(x, float)
+    span = x.max() - x.min() + 1e-9
+    lo, hi = x.min() - 0.1 * span, x.max() + 0.1 * span
+    ds = np.unique(np.r_[np.linspace(lo, hi, grid), x, 0.0])
+    ds = ds[(ds >= lo) & (ds <= hi)]
+    ok = ds[[_signflip_p(x - d) >= 1 - level for d in ds]]
+    return float(ok.min()), float(ok.max())
+
+
+def baseline_settling() -> dict:
+    """Slope of wrist skin temperature over the 5-min baseline: 1-min means on the session clock (windows from the
+    session start, phase at the window midpoint from the timeline), linear slope per session, averaged per participant;
+    mean over participants with the interval of the exact sign-flip test (the same estimand as the companion article)."""
+    tl, ss = timeline(), sessions()
+    rows = []
+    for _, x in ss.iterrows():
+        p, ses = x.participant_id, x.session_id
+        d = physio(p, ses, "skintemp")
+        if d is None:
+            continue
+        w = tl[(tl.participant_id == p) & (tl.session_id == ses)]
+        a0, a1 = pd.Timestamp(x.session_start).timestamp(), pd.Timestamp(x.session_end).timestamp()
+        mids, vals, work = [], [], False
+        for a in np.arange(a0, a1 - 30, 60.0):
+            mid = a + 30
+            ph = w[(w.onset_unix <= mid) & (w.offset_unix > mid) & w.phase.isin(PHASES)]
+            phase = ph.phase.iloc[0] if len(ph) else "other"
+            v = d[(d.time_unix >= a) & (d.time_unix < a + 60)].skin_temperature
+            if not len(v):
+                continue
+            if phase == "baseline":
+                mids.append(mid)
+                vals.append(float(v.mean()))
+            elif phase in ("round1", "round2"):
+                work = True
+        if len(mids) < 3 or not work:
+            continue
+        t = (np.asarray(mids) - min(mids)) / 60
+        rows.append(dict(participant_id=p, session_id=ses, slope=float(np.polyfit(t, vals, 1)[0])))
+    r = pd.DataFrame(rows)
+    per = r.groupby("participant_id").slope.mean().to_numpy()
+    lo, hi = _signflip_ci(per)
+    return dict(mean=float(per.mean()), lo=lo, hi=hi, n=len(per), n_pos=int((per > 0).sum()),
+                sessions=len(r), sessions_pos=int((r.slope > 0).sum()))

@@ -39,7 +39,7 @@ def streams() -> str:
         ["Skin temperature", "ActiGraph LEAP v2", "1/12 Hz", "*_recording-skintemp_physio.tsv.gz", f"{int((wc.status == 'available').sum())}"],
         ["IBI, heart rate, HRV", "ActiLife 7.1 (device software)", "beat, 1 min, 300 s", "derivatives/wristband_vendor_metrics/",
          f"{int((wc.status == 'available').sum())}"],
-        ["Facial temperature (relative)", "FLIR AX8, rendered video", "~0.1 Hz", "derivatives/facial_temperature/", f"{len(th)}"],
+        ["Facial temperature (relative)", "FLIR AX8, rendered video", "about 0.1 Hz", "derivatives/facial_temperature/", f"{len(th)}"],
         ["Room conditions", "ATMOCUBE", "1 min", "environment/room_monitor_1min.tsv", f"20 ({len(room):,} records)"],
         ["Questionnaires T0--T3", "Google Forms in the task platform", "per form", "phenotype/", "20 (80 forms)"],
         ["Background questionnaire", "Paper/online form", "once", "background_questionnaire/", "9 of 10 (unlinked)"],
@@ -50,7 +50,7 @@ def streams() -> str:
 def questionnaires() -> str:
     rows = []
     spec = {"T0": ("T0_pre_session", "Before the baseline", "Alertness, energy, motivation, stress; clothing; caffeine and meal; cold symptoms; sleep; initial IEQ ratings"),
-            "T1": ("T1_ieq", "After the baseline", "Thermal, air-quality, lighting and acoustic sensation, satisfaction and preference"),
+            "T1": ("T1_ieq", "After the baseline", "Thermal sensation, satisfaction and preference; air-quality assessment and satisfaction, air-movement preference; lighting and acoustic assessment, satisfaction and preference"),
             "T2": ("T2_task_affect_ieq", "After round 1", "Task difficulty, focus, relaxation/alertness, emotional stability, engagement, cognitive load, valence, arousal; T1 items"),
             "T3": ("T3_task_affect_ieq", "After round 2", "As T2")}
     for k, (stem, when, content) in spec.items():

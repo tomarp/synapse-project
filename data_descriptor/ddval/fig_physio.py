@@ -20,7 +20,9 @@ def _bland_altman(ax, a, b, color, s=3):
 
 
 def _trajectories(ax, kind: str, color: str) -> None:
-    curves = []
+    curves, durs = [], []
+    cov = tsv("derivatives/facial_temperature/thermal_coverage.tsv")
+    no_base = set(zip(cov.participant_id[~cov.baseline_usable.astype(bool)], cov.session_id[~cov.baseline_usable.astype(bool)]))
     grid = np.arange(-5, 46, 1.0)
     for sub, ses in SESSIONS:
         t0, t1 = session_window(sub, ses)
@@ -30,6 +32,8 @@ def _trajectories(ax, kind: str, color: str) -> None:
                 continue
             t, v = d.time_unix.to_numpy(), d.skin_temperature.to_numpy(float)
         else:
+            if (sub, ses) in no_base:                     # no usable thermal baseline (dataset QC)
+                continue
             d = facetemp(sub, ses)
             d = d[d.valid.astype(bool)]
             t, v = d.time_unix.to_numpy(), d.T_median_minus_bg.to_numpy(float)
@@ -40,13 +44,16 @@ def _trajectories(ax, kind: str, color: str) -> None:
         y = np.interp(grid, tm, v - base, left=np.nan, right=np.nan)
         y[grid > (t1 - t0) / 60] = np.nan
         curves.append(y)
-        ax.plot(grid, y, color=color, lw=0.4, alpha=0.35)
+        durs.append((t1 - t0) / 60)
     Y = np.array(curves)
-    ax.plot(grid, np.nanmedian(Y, axis=0), color="black", lw=1.0)
+    enough = (np.sum(np.isfinite(Y), axis=0) >= len(curves) / 2) & (grid <= min(durs))   # up to the shortest session
+    q1, q2, q3 = (np.where(enough, np.nanpercentile(Y, q, axis=0), np.nan) for q in (25, 50, 75))
+    ax.fill_between(grid, q1, q3, color=color, alpha=0.35, lw=0)
+    ax.plot(grid, q2, color="black", lw=1.0)
     ax.axvspan(0, 5, color="#EEEEEE", lw=0, zorder=0)
     ax.axhline(0, color="black", lw=0.4, ls=":")
     ax.set_xlabel("Time from baseline onset (min)")
-    ax.set_xlim(-5, 45)
+    ax.set_xlim(-5, 35)
     return len(curves)
 
 
@@ -112,6 +119,15 @@ def make() -> None:
     ax.set_ylabel("Wrist skin temp.\nchange (°C)")
     panel(ax, "d", x=-0.3)
     NUM.set("SkinSessions", n)
+    from .physio import baseline_settling
+    st = baseline_settling()
+    NUM.set("WristSettleSlope", st["mean"], "{:.2f}")
+    NUM.set("WristSettleSlopeLo", st["lo"], "{:.2f}")
+    NUM.set("WristSettleSlopeHi", st["hi"], "{:.2f}")
+    NUM.set("WristSettleN", st["n"])
+    NUM.set("WristSettleNpos", st["n_pos"])
+    NUM.set("WristSettleSessions", st["sessions"])
+    NUM.set("WristSettleSessionsPos", st["sessions_pos"])
 
     ax = fig.add_subplot(gs[1, 1:2])
     n = _trajectories(ax, "face", C["traffic"])

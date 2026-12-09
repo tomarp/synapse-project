@@ -38,7 +38,7 @@ def setup_diagram(ax) -> None:
     _box(ax, 0.31, 0.29, 0.25, 0.20, "ActiGraph LEAP\nPPG, acceleration,\nskin temperature", fc="#DCEBF7", fs=fs)
     _box(ax, 0.04, 0.05, 0.25, 0.20, "Laptop, browser\ntask platform\ntasks, T0-T3", fc="#EDE3F3", fs=fs)
     _box(ax, 0.31, 0.05, 0.25, 0.20, "ANC headphones\nbabble or\nroad traffic", fc="#EDE3F3", fs=fs)
-    xs, w = 0.67, 0.33
+    xs, w = 0.665, 0.32
     _box(ax, xs, 0.78, w, 0.16, "Raw archive\n(read-only, SHA-256)", fs=fs, bold=True)
     _box(ax, xs, 0.40, w, 0.28, "Curation pipeline\nde-duplication,\nre-scoring, coding,\nlinkage, timeline, QC", fc="#F2F2F2", fs=fs)
     _box(ax, xs, 0.04, w, 0.26, "BIDS 1.10 dataset\nbeh, eeg, physio,\nphenotype, environment,\nderivatives", fs=fs, bold=True)
@@ -101,6 +101,15 @@ def protocol_bar(ax) -> None:
     NUM.set("SessionMaxMin", total.max(), "{:.0f}")
     for k, name in [("baseline", "Baseline"), ("round1", "RoundOne"), ("round2", "RoundTwo"), ("T1", "TOne"), ("T2", "TTwo"), ("T3", "TThree")]:
         NUM.set(f"Dur{name}Min", dur[k], "{:.1f}")
+    # break between a participant's two sessions: logged end of session A to logged start of session B (operator log)
+    ss = sessions().set_index(["participant_id", "session_id"])
+    brk = []
+    for sub in ss.index.get_level_values(0).unique():
+        e = pd.Timestamp(f"2025-01-01 {ss.loc[(sub, 'ses-A'), 'log_end']}")
+        b = pd.Timestamp(f"2025-01-01 {ss.loc[(sub, 'ses-B'), 'log_start']}")
+        brk.append((b - e).total_seconds() / 60)
+    NUM.set("BreakMin", min(brk), "{:.0f}")
+    NUM.set("BreakMax", max(brk), "{:.0f}")
 
 
 SND = {"people": "B", "traffic": "T"}
@@ -135,7 +144,7 @@ def make() -> None:
     gs = fig.add_gridspec(2, 2, width_ratios=[1.55, 1], height_ratios=[1.6, 0.85], hspace=0.28, wspace=0.10)
     ax_a = fig.add_subplot(gs[0, 0])
     setup_diagram(ax_a)
-    panel(ax_a, "a", x=0.0, y=0.98)
+    panel(ax_a, "a", x=-0.03, y=1.0)
     ax_c = fig.add_subplot(gs[0, 1])
     counterbalancing(ax_c)
     panel(ax_c, "c", x=-0.04, y=1.0)
