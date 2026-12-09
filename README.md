@@ -1,60 +1,84 @@
-<p align="center"><img src="assets/SYNAPSE_logo.svg" alt="SYNAPSE logo" width="200"></p>
+<div align="center">
 
-<h1 align="center">SYNAPSE project</h1>
+<img src="assets/SYNAPSE_logo.svg" alt="SYNAPSE logo" width="180">
 
-<p align="center"><em>Synergistic Neurophysiological Assessment of Perception in Sensory Environments</em></p>
+# SYNAPSE project
 
-<p align="center">
-  <a href="https://doi.org/10.5281/zenodo.23458777"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23458777.svg" alt="Dataset DOI"></a>
-  <a href="https://doi.org/10.17504/protocols.io.m7vznm25rvx1/v1"><img src="https://img.shields.io/badge/protocol-protocols.io-4b9cd3" alt="Protocol"></a>
-  <a href="https://doi.org/10.5281/zenodo.23768059"><img src="https://img.shields.io/badge/software-SYNAPSE%20platform-6d5cf6" alt="Experiment platform"></a>
-  <a href="https://arxiv.org/abs/2612.03842"><img src="https://img.shields.io/badge/arXiv-2612.03842-b31b1b" alt="arXiv"></a>
-  <a href="https://synapse.ptomar.com"><img src="https://img.shields.io/badge/website-synapse.ptomar.com-3b5bfd" alt="Website"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-green" alt="Code licence: MIT"></a>
-</p>
+*Synergistic Neurophysiological Assessment of Perception in Sensory Environments*
 
-## About
+[![Dataset DOI](https://img.shields.io/badge/dataset-10.5281%2Fzenodo.23458777-1682d4)](https://doi.org/10.5281/zenodo.23458777)
+[![Protocol](https://img.shields.io/badge/protocol-protocols.io-4a90d9)](https://doi.org/10.17504/protocols.io.m7vznm25rvx1/v1)
+[![Website](https://img.shields.io/badge/website-synapse.ptomar.com-6d5cf6)](https://synapse.ptomar.com)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.03842-b31b1b)](https://arxiv.org/abs/2612.03842)
+[![License: MIT](https://img.shields.io/badge/code-MIT-22c55e)](LICENSE)
 
-Occupants experience light, sound, heat and air at the same time, yet their combined effects on people are rarely
-studied together. SYNAPSE is a laboratory study of how the indoor environment relates to the cognitive performance,
-physiology and perception of people at work.
+</div>
 
-- **Participants and setting:** ten adults, two sessions each (20 sessions), in a simulated office at the Technical
-  University of Denmark, June 2025.
-- **Conditions:** warm (2014 K) or cool (6250 K) LED lighting per session; two headphone soundscapes (cafeteria babble,
-  road traffic) per session; the thermal and air-quality conditions were monitored.
-- **Measures:** computerised cognitive tasks (n-back, Stroop, visual counting or shape comparison, flanker),
-  four-channel EEG, wrist photoplethysmography, acceleration and skin temperature, facial thermography, room conditions,
-  and questionnaires on alertness, affect, task experience and the perceived indoor environment.
+SYNAPSE is a within-subject laboratory study of the neurophysiological, cognitive and perceptual responses of people at
+work to combined lighting and soundscape exposure. Ten adults each completed two sessions (20 sessions in total) in a
+simulated office at the Technical University of Denmark (24–26 June 2025): one under warm (2014 K) and one under cool
+(6250 K) LED lighting, each with two urban soundscapes over headphones (cafeteria babble and road traffic). Every session
+followed the same protocol: a pre-session questionnaire, a 5-minute eyes-open baseline, an indoor-environment
+questionnaire, a first round of four cognitive tasks, a questionnaire, a second round of four tasks and a final
+questionnaire. The study recorded the task responses, four-channel EEG (Muse S), wrist photoplethysmography,
+acceleration and skin temperature (ActiGraph LEAP), facial thermography (FLIR AX8), room conditions (ATMOCUBE) and the
+questionnaires.
 
-This repository is the home of the project: it brings together its code, publications and materials. Project website: [synapse.ptomar.com](https://synapse.ptomar.com).
+This repository holds the project's code, documentation and analysis plans. **The data are not in it:** the curated
+dataset is published on Zenodo (https://doi.org/10.5281/zenodo.23458777, BIDS 1.10, CC BY 4.0), and the raw recordings,
+which contain identifiable material, stay with the authors.
 
-## Resources
+## How the repository is organized
 
-| Resource | Description | Link |
+```text
+synapse-project/
+├── curation/          raw recordings → published BIDS dataset: pipeline, curation decisions, integrity tests
+├── data_descriptor/   technical validation: every figure, table and number of the Data Descriptor
+├── results_paper/     analysis of the results article: registered laboratory pipeline, pre-specified field plans, report
+└── assets/            project logo
+```
+
+Each folder has its own README with setup and usage. The analyses run on the published dataset:
+
+```
+Zenodo dataset (BIDS)  ──(data_descriptor/, results_paper/)──►  numbers, tables and figures of each article
+```
+
+## Outputs
+
+| Output | Description | Link |
 |---|---|---|
-| Dataset | Multimodal dataset in BIDS format, CC BY 4.0 | https://doi.org/10.5281/zenodo.23458777 |
+| Dataset | Tasks, EEG, wrist physiology, facial temperature, room conditions and questionnaires of all 20 sessions, in BIDS | https://doi.org/10.5281/zenodo.23458777 |
 | Protocol | Step-by-step experimental procedure | https://doi.org/10.17504/protocols.io.m7vznm25rvx1/v1 |
-| Experiment platform | Browser software for the tasks and questionnaires | [synapse.ptomar.com/#/platform](https://synapse.ptomar.com/#/platform) · [source code](https://github.com/tomarp/synapse-platform) · https://doi.org/10.5281/zenodo.23768059 |
+| Experiment platform | Browser software that presents the tasks, questionnaires and soundscapes; the SYNAPSE session ships as a ready-to-run protocol | [synapse.ptomar.com](https://synapse.ptomar.com) · [source code](https://github.com/tomarp/synapse-platform) · https://doi.org/10.5281/zenodo.23768059 |
 
 ## Publications
 
-| Publication | Status | Code |
+| Article | Status | Code |
 |---|---|---|
-| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Multimodal dataset of cognitive performance, physiology and indoor environment under lighting and soundscapes.* Data Descriptor. | submitted to *Scientific Data* | [`data_descriptor/`](data_descriptor/) |
-| Tomar, P. (2026). *SYNAPSE: a browser-based platform for designing and running cognitive experiments in indoor-environment research.* arXiv:2612.03842. https://doi.org/10.48550/arXiv.2612.03842 | preprint | [synapse-platform/paper](https://github.com/tomarp/synapse-platform/tree/main/paper) |
-| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Wrist skin temperature as a within-person indicator of thermal preference: pre-specified tests in three field cohorts and implications for occupant-centric control.* | manuscript in preparation | [`results_paper/`](results_paper/) |
+| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Multimodal dataset of cognitive performance, physiology and indoor environment under lighting and soundscapes.* Data Descriptor. | Submitted, *Scientific Data* | [`data_descriptor/`](data_descriptor/) |
+| Tomar, P. (2026). *SYNAPSE: a browser-based platform for designing and running cognitive experiments in indoor-environment research.* arXiv:2612.03842. https://doi.org/10.48550/arXiv.2612.03842 | Preprint | [synapse-platform/paper](https://github.com/tomarp/synapse-platform/tree/main/paper) |
+| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Wrist skin temperature as a within-person indicator of thermal preference: pre-specified tests in three field cohorts and implications for occupant-centric control.* | In preparation | [`results_paper/`](results_paper/) |
 
-## Repository
+The results article's analysis plans were committed to this repository before the outcomes were examined: the
+laboratory plan (`7b7c552`) and frozen pipeline (`2174976`), and the plan for the first field cohort (`c6e728c`, frozen in
+blind mode in `3c3d263`). The registered pipeline is kept unchanged in
+[`results_paper/registered_pipeline/`](results_paper/registered_pipeline/) and checked against
+[`registered_pipeline.sha256`](results_paper/registered_pipeline.sha256).
 
-| Folder | Content |
-|---|---|
-| [`curation/`](curation/) | Curation pipeline from the raw recordings to the published BIDS dataset, integrity tests and the register of curation decisions |
-| [`data_descriptor/`](data_descriptor/) | Technical validation: figures, tables and numbers of the Data Descriptor, reproducible from the published dataset |
-| [`results_paper/`](results_paper/) | Analysis code of the results article: registered laboratory pipeline, pre-specified field plans (`REPLICATION_PLAN.md`, `VALIDATION_PLAN.md`) and the report |
-| [`assets/`](assets/) | Study logo |
+## Reproducing the results
 
-Each folder has its own README with setup and usage.
+Download `SYNAPSE_dataset.zip` from the dataset record and unzip it. Then, for example, the Data Descriptor's technical
+validation:
+
+```bash
+cd data_descriptor
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+SYNAPSE_BIDS_ROOT=/path/to/SYNAPSE_dataset SYNAPSE_DD_OUT=/path/to/output .venv/bin/python run.py
+```
+
+The curation and results analyses are run in the same way; see [`curation/`](curation/) and
+[`results_paper/`](results_paper/).
 
 ## How to cite
 
@@ -64,23 +88,29 @@ Please cite the dataset and, once published, the Data Descriptor:
 > facial thermography and indoor environment under warm and cool LED lighting and urban soundscapes* (Version 1.0.0)
 > [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23458777
 
-Machine-readable citation metadata: [`CITATION.cff`](CITATION.cff).
+Machine-readable citation metadata: [`CITATION.cff`](CITATION.cff). The experiment platform has its own citation
+(https://doi.org/10.5281/zenodo.23768059) and article (https://doi.org/10.48550/arXiv.2612.03842).
 
 ## Team
 
-Puneet Tomar<sup>1,2</sup> ([ORCID](https://orcid.org/0000-0002-5168-5471)) · Tanmay Dave<sup>2</sup>
-([ORCID](https://orcid.org/0009-0004-1255-9140)) · Pawel Wargocki<sup>2</sup>
-([ORCID](https://orcid.org/0000-0003-3865-3560)) · Anna Laura Pisello<sup>1</sup>
-([ORCID](https://orcid.org/0000-0002-4527-6444))
+| | Role | |
+|---|---|---|
+| Puneet Tomar<sup>1,2</sup> | Data collection and curation, experiment platform | [ORCID](https://orcid.org/0000-0002-5168-5471) |
+| Tanmay Dave<sup>2</sup> | Participant recruitment and field laboratory | [ORCID](https://orcid.org/0009-0004-1255-9140) |
+| Pawel Wargocki<sup>2</sup> | Supervision | [ORCID](https://orcid.org/0000-0003-3865-3560) |
+| Anna Laura Pisello<sup>1</sup> | Supervision | [ORCID](https://orcid.org/0000-0002-4527-6444) |
 
 <sup>1</sup> Environmental Applied Physics Lab at CIRIAF, Department of Engineering, University of Perugia, Italy ·
 <sup>2</sup> Department of Environmental and Resource Engineering, Technical University of Denmark, Denmark
+
+All participants gave signed informed consent, including to the sharing of pseudonymised data; under the procedures of
+the Technical University of Denmark no Ethics Review Board approval was required.
 
 Questions and issues: please open a [GitHub issue](https://github.com/tomarp/synapse-project/issues).
 
 ## Licence
 
-Code: MIT ([`LICENSE`](LICENSE)). Study logo: CC BY 4.0. The dataset is licensed separately under CC BY 4.0.
+Code: MIT ([`LICENSE`](LICENSE)). Project logo: CC BY 4.0. The dataset is licensed separately under CC BY 4.0.
 
 ## Funding
 
