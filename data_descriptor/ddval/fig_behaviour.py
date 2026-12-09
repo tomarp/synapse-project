@@ -7,7 +7,8 @@ import pandas as pd
 
 from .common import C, DOUBLE, NUM, TASK_LABEL, TASKS, behaviour, panel, save
 
-RNG = np.random.default_rng(20250624)
+RNG = np.random.default_rng(20250624)              # bootstrap (order of draws unchanged)
+JIT = np.random.default_rng(7)                      # horizontal jitter of the participant dots only
 SHORT = {"nbackletter": "n-back\nletters", "nbackdigit": "n-back\ndigits", "stroopword": "Word\nStroop", "stroopemoji": "Emoji\nStroop",
          "visualcount": "Visual\ncount", "visualshape": "Shape\ncomp.", "flankerarrow": "Arrow\nflanker", "flankerdigit": "Digit\nflanker"}
 
@@ -24,13 +25,19 @@ def boot_ci(x: np.ndarray, n: int = 5000) -> tuple[float, float]:
 def _participant_lines(ax, d: pd.DataFrame, xcol: str, ycol: str, xs: list, color: str, offset: float = 0.0):
     p = d.groupby(["participant_id", xcol])[ycol].mean().unstack(xcol).reindex(columns=xs)
     xi = np.arange(len(xs)) + offset
-    for _, row in p.iterrows():
-        ax.plot(xi, row.to_numpy(), color=color, alpha=0.25, lw=0.5, marker="o", ms=1.4)
+    _dots(ax, p, xi, color)
     mean = p.mean()
     ci = np.array([boot_ci(p[c].dropna()) for c in xs])
-    ax.errorbar(xi, mean, yerr=[mean - ci[:, 0], ci[:, 1] - mean], color=color, lw=1.1, marker="o", ms=3, capsize=1.5,
-                zorder=5)
+    ax.errorbar(xi, mean, yerr=[mean - ci[:, 0], ci[:, 1] - mean], color=color, lw=1.2, marker="o", ms=3.4,
+                capsize=1.8, ls="none", zorder=5, mec="white", mew=0.4)
     return p
+
+
+def _dots(ax, p: pd.DataFrame, xi: np.ndarray, color: str) -> None:
+    """One dot per participant and level, jittered sideways, no lines between levels."""
+    for j, c in enumerate(p.columns):
+        v = p[c].dropna().to_numpy()
+        ax.scatter(xi[j] + JIT.uniform(-0.06, 0.06, len(v)), v, s=4, color=color, alpha=0.45, lw=0, zorder=3)
 
 
 def make() -> None:
@@ -56,9 +63,8 @@ def make() -> None:
             else:
                 NUM.set("NbackAcc" + {"nbackletter": "Letter", "nbackdigit": "Digit"}[task] + "One", 100 * p[1].mean(), "{:.1f}")
                 NUM.set("NbackAcc" + {"nbackletter": "Letter", "nbackdigit": "Digit"}[task] + "Three", 100 * p[3].mean(), "{:.1f}")
-        ax.set_xticks([0, 1, 2], ["1", "2", "3"])
         n3 = nb[nb.level == 3].participant_id.nunique()
-        ax.text(2, 1.0, f"n = {n3}", transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=5)
+        ax.set_xticks([0, 1, 2], ["1", "2", f"3\n(n = {n3})"])
         ax.set_xlabel("n-back level")
         ax.set_ylabel(ylab)
         if k == 0:
@@ -74,10 +80,10 @@ def make() -> None:
         d = d.groupby(["participant_id", "session_id", "condition"]).rt_ms.median().reset_index()
         p = d.groupby(["participant_id", "condition"]).rt_ms.mean().unstack().reindex(columns=conds) / 1000
         xi = np.arange(3) + x0
-        for _, row in p.iterrows():
-            ax.plot(xi, row.to_numpy(), color=color, alpha=0.25, lw=0.5, marker="o", ms=1.4)
+        _dots(ax, p, xi, color)
         ci = np.array([boot_ci(p[c].dropna()) for c in conds])
-        ax.errorbar(xi, p.mean(), yerr=[p.mean() - ci[:, 0], ci[:, 1] - p.mean()], color=color, lw=1.1, marker="o", ms=3, capsize=1.5)
+        ax.errorbar(xi, p.mean(), yerr=[p.mean() - ci[:, 0], ci[:, 1] - p.mean()], color=color, lw=1.2, marker="o", ms=3.4,
+                    capsize=1.8, ls="none", zorder=5, mec="white", mew=0.4)
         diff = (p["Incongruent"] - p["Congruent"]) * 1000
         lo, hi = boot_ci(diff.dropna())
         name = "Arrow" if task == "flankerarrow" else "Digit"

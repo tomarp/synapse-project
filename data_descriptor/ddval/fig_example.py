@@ -44,9 +44,13 @@ def make() -> None:
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.set_ylim(-0.5, 0.5)
-    ax.text(0.0, 1.08, "Task blocks with road traffic", color=C["traffic"], transform=ax.transAxes, fontsize=5.5)
-    ax.text(0.17, 1.08, "with babble", color=C["people"], transform=ax.transAxes, fontsize=5.5)
-    panel(ax, "a", x=-0.075, y=0.9)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=C["traffic"], alpha=0.85, label="task block, road traffic"),
+                       Patch(color=C["people"], alpha=0.85, label="task block, babble"),
+                       Patch(color="#BDBDBD", label="baseline and questionnaires")],
+              loc="lower right", bbox_to_anchor=(1.0, 1.02), ncol=3, fontsize=5.5, frameon=False, handlelength=1.2,
+              columnspacing=1.2, borderaxespad=0)
+    panel(ax, "a", x=-0.115, y=0.9)
 
     # b: EEG spectrogram
     ax = axes[1]
@@ -60,10 +64,11 @@ def make() -> None:
                        vmin=np.percentile(10 * np.log10(S[keep] + 1e-12), 5), vmax=np.percentile(10 * np.log10(S[keep] + 1e-12), 99),
                        rasterized=True)
     ax.set_ylabel(f"EEG {EEG_CH}\n(Hz)")
-    cb = fig.colorbar(im, ax=ax, pad=0.005, fraction=0.015)
+    cax = ax.inset_axes([1.005, 0.0, 0.012, 1.0])              # keeps panel b on the common time axis
+    cb = fig.colorbar(im, cax=cax)
     cb.set_label("dB µV²/Hz", fontsize=5)
     cb.ax.tick_params(labelsize=5)
-    panel(ax, "b", x=-0.075, y=0.85)
+    panel(ax, "b", x=-0.115, y=0.85)
 
     # c: trials (accuracy per trial over time)
     ax = axes[2]
@@ -75,7 +80,7 @@ def make() -> None:
     ax.set_ylabel("RT (s)")
     ax.text(0.005, 0.86, "correct", color=C["cool"], fontsize=5, transform=ax.transAxes)
     ax.text(0.055, 0.86, "error", color=C["red"], fontsize=5, transform=ax.transAxes)
-    panel(ax, "c", x=-0.075, y=0.85)
+    panel(ax, "c", x=-0.115, y=0.85)
 
     # d: heart rate
     ax = axes[3]
@@ -83,7 +88,7 @@ def make() -> None:
     hr = hr[(hr.time_unix >= t0 - 300) & (hr.time_unix <= t1 + 300)]
     ax.plot(m(hr.time_unix + 30), hr.heart_rate_bpm, color=C["red"], marker="o", ms=1.5, lw=0.7)
     ax.set_ylabel("HR (bpm)")
-    panel(ax, "d", x=-0.075, y=0.85)
+    panel(ax, "d", x=-0.115, y=0.85)
 
     # e: skin temperature (wrist) and facial temperature
     ax = axes[4]
@@ -91,14 +96,14 @@ def make() -> None:
     sk = sk[(sk.time_unix >= t0 - 300) & (sk.time_unix <= t1 + 300)]
     ax.plot(m(sk.time_unix), sk.skin_temperature, color=C["warm"], lw=0.8)
     ax.set_ylabel("Wrist skin\n(°C)")
-    panel(ax, "e", x=-0.075, y=0.85)
+    panel(ax, "e", x=-0.115, y=0.85)
 
     ax = axes[5]
     ft = facetemp(SUB, SES)
     ft = ft[ft.valid.astype(bool)]
     ax.plot(m(ft.time_unix), ft.T_median_minus_bg, color=C["traffic"], lw=0.6, marker="o", ms=0.8)
     ax.set_ylabel("Face−bg.\n(K, rel.)")
-    panel(ax, "f", x=-0.075, y=0.85)
+    panel(ax, "f", x=-0.115, y=0.85)
 
     # g: room
     ax = axes[6]
@@ -112,7 +117,7 @@ def make() -> None:
     ax2.tick_params(axis="y", colors=C["people"], labelsize=6)
     ax2.spines["right"].set_visible(True)
     ax2.spines["right"].set_color(C["people"])
-    panel(ax, "g", x=-0.075, y=0.85)
+    panel(ax, "g", x=-0.115, y=0.85)
 
     for ax in axes[1:]:
         _phases(ax, t0)
