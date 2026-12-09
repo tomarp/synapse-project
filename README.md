@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/SYNAPSE_logo.svg" alt="SYNAPSE logo" width="180">
+<img src="docs/images/SYNAPSE_logo.svg" alt="SYNAPSE logo" width="180">
 
 # SYNAPSE project
 
@@ -32,17 +32,25 @@ which contain identifiable material, stay with the authors.
 
 ```text
 synapse-project/
-├── curation/          raw recordings → published BIDS dataset: pipeline, curation decisions, integrity tests
-├── data_descriptor/   technical validation: every figure, table and number of the Data Descriptor
-├── results_paper/     analysis of the results article: registered laboratory pipeline, pre-specified field plans, report
-└── assets/            project logo
+├── code/
+│   └── prepare_dataset/   raw recordings → published BIDS dataset: curation, decisions, integrity tests
+├── studies/               one folder per article: README, run_analysis.py, code/ (manuscript/ stays local)
+│   ├── data_descriptor_sdata/    Scientific Data: the dataset and its technical validation
+│   ├── platform_ore/             Open Research Europe / arXiv: the experiment platform
+│   └── wrist_temperature_bae/    Building and Environment: wrist skin temperature and thermal preference
+├── docs/                  protocol source (protocols.io) and logo
+└── data/                  participant data: not published here (only data/README.md)
 ```
 
-Each folder has its own README with setup and usage. The analyses run on the published dataset:
+Every study runs the same chain with one command:
 
 ```
-Zenodo dataset (BIDS)  ──(data_descriptor/, results_paper/)──►  numbers, tables and figures of each article
+Zenodo dataset (data/dataset/)  ──(studies/<article>/run_analysis.py)──►  numbers, tables and figures of the article
 ```
+
+The experiment platform is its own repository, [tomarp/synapse-platform](https://github.com/tomarp/synapse-platform);
+the authors keep it next to this one as `platform/`. Manuscripts, the raw recordings and private files stay on the
+authors' machines ([`.gitignore`](.gitignore) lists them).
 
 ## Outputs
 
@@ -56,29 +64,28 @@ Zenodo dataset (BIDS)  ──(data_descriptor/, results_paper/)──►  number
 
 | Article | Status | Code |
 |---|---|---|
-| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Multimodal dataset of cognitive performance, physiology and indoor environment under lighting and soundscapes.* Data Descriptor. | Submitted, *Scientific Data* | [`data_descriptor/`](data_descriptor/) |
-| Tomar, P. (2026). *SYNAPSE: a browser-based platform for designing and running cognitive experiments in indoor-environment research.* arXiv:2612.03842. https://doi.org/10.48550/arXiv.2612.03842 | Preprint | [synapse-platform/paper](https://github.com/tomarp/synapse-platform/tree/main/paper) |
-| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Wrist skin temperature as a within-person indicator of thermal preference: pre-specified tests in three field cohorts and implications for occupant-centric control.* | In preparation | [`results_paper/`](results_paper/) |
+| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Multimodal dataset of cognitive performance, physiology and indoor environment under lighting and soundscapes.* Data Descriptor. | Submitted, *Scientific Data* | [`studies/data_descriptor_sdata/`](studies/data_descriptor_sdata/) |
+| Tomar, P. (2026). *SYNAPSE: a browser-based platform for designing and running cognitive experiments in indoor-environment research.* arXiv:2612.03842. https://doi.org/10.48550/arXiv.2612.03842 | Preprint | [`studies/platform_ore/`](studies/platform_ore/) |
+| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Wrist skin temperature as a within-person indicator of thermal preference: pre-specified tests in three field cohorts and implications for occupant-centric control.* | In preparation | [`studies/wrist_temperature_bae/`](studies/wrist_temperature_bae/) |
 
 The results article's analysis plans were committed to this repository before the outcomes were examined: the
 laboratory plan (`7b7c552`) and frozen pipeline (`2174976`), and the plan for the first field cohort (`c6e728c`, frozen in
 blind mode in `3c3d263`). The registered pipeline is kept unchanged in
-[`results_paper/registered_pipeline/`](results_paper/registered_pipeline/) and checked against
-[`registered_pipeline.sha256`](results_paper/registered_pipeline.sha256).
+[`studies/wrist_temperature_bae/code/registered_pipeline/`](studies/wrist_temperature_bae/code/registered_pipeline/) and checked against
+[`registered_pipeline.sha256`](studies/wrist_temperature_bae/code/registered_pipeline.sha256).
 
 ## Reproducing the results
 
-Download `SYNAPSE_dataset.zip` from the dataset record and unzip it. Then, for example, the Data Descriptor's technical
-validation:
+Download `SYNAPSE_dataset.zip` from the dataset record and unzip it into `data/dataset/` (see
+[`data/README.md`](data/README.md)). Then, for example, the Data Descriptor's technical validation:
 
 ```bash
-cd data_descriptor
-python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
-SYNAPSE_BIDS_ROOT=/path/to/SYNAPSE_dataset SYNAPSE_DD_OUT=/path/to/output .venv/bin/python run.py
+python3.12 -m venv .venv && .venv/bin/pip install -r studies/data_descriptor_sdata/code/requirements.txt
+.venv/bin/python studies/data_descriptor_sdata/run_analysis.py
 ```
 
-The curation and results analyses are run in the same way; see [`curation/`](curation/) and
-[`results_paper/`](results_paper/).
+Each study's README gives its requirements and options; [`code/prepare_dataset/`](code/prepare_dataset/) documents how
+the dataset was built from the raw recordings.
 
 ## How to cite
 
