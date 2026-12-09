@@ -1,11 +1,15 @@
-<p align="center"><img src="assets/SYNAPSE_logo.svg" alt="SYNAPSE study logo" width="200"></p>
+<p align="center"><img src="assets/SYNAPSE_logo.svg" alt="SYNAPSE logo" width="200"></p>
 
-<h1 align="center">SYNAPSE study</h1>
+<h1 align="center">SYNAPSE project</h1>
+
+<p align="center"><em>Synergistic Neurophysiological Assessment of Perception in Sensory Environments</em></p>
 
 <p align="center">
   <a href="https://doi.org/10.5281/zenodo.23458777"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23458777.svg" alt="Dataset DOI"></a>
   <a href="https://doi.org/10.17504/protocols.io.m7vznm25rvx1/v1"><img src="https://img.shields.io/badge/protocol-protocols.io-4b9cd3" alt="Protocol"></a>
-  <a href="https://doi.org/10.5281/zenodo.23768060"><img src="https://img.shields.io/badge/software-SYNAPSE%20platform-6d5cf6" alt="Experiment platform"></a>
+  <a href="https://doi.org/10.5281/zenodo.23768059"><img src="https://img.shields.io/badge/software-SYNAPSE%20platform-6d5cf6" alt="Experiment platform"></a>
+  <a href="https://arxiv.org/abs/2612.03842"><img src="https://img.shields.io/badge/arXiv-2612.03842-b31b1b" alt="arXiv"></a>
+  <a href="https://synapse.ptomar.com"><img src="https://img.shields.io/badge/website-synapse.ptomar.com-3b5bfd" alt="Website"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-green" alt="Code licence: MIT"></a>
 </p>
 
@@ -23,7 +27,7 @@ physiology and perception of people at work.
   four-channel EEG, wrist photoplethysmography, acceleration and skin temperature, facial thermography, room conditions,
   and questionnaires on alertness, affect, task experience and the perceived indoor environment.
 
-This repository is the home of the study: it brings together its code, publications and materials.
+This repository is the home of the project: it brings together its code, publications and materials. Project website: [synapse.ptomar.com](https://synapse.ptomar.com).
 
 ## Resources
 
@@ -31,13 +35,15 @@ This repository is the home of the study: it brings together its code, publicati
 |---|---|---|
 | Dataset | Multimodal dataset in BIDS format, CC BY 4.0 | https://doi.org/10.5281/zenodo.23458777 |
 | Protocol | Step-by-step experimental procedure | https://doi.org/10.17504/protocols.io.m7vznm25rvx1/v1 |
-| Experiment platform | Browser software for the tasks and questionnaires | [synapse.ptomar.com](https://synapse.ptomar.com) · [source code](https://github.com/tomarp/synapse-platform) · https://doi.org/10.5281/zenodo.23768060 |
+| Experiment platform | Browser software for the tasks and questionnaires | [synapse.ptomar.com/#/platform](https://synapse.ptomar.com/#/platform) · [source code](https://github.com/tomarp/synapse-platform) · https://doi.org/10.5281/zenodo.23768059 |
 
 ## Publications
 
 | Publication | Status | Code |
 |---|---|---|
 | Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Multimodal dataset of cognitive performance, physiology and indoor environment under lighting and soundscapes.* Data Descriptor. | submitted to *Scientific Data* | [`data_descriptor/`](data_descriptor/) |
+| Tomar, P. (2026). *SYNAPSE: a browser-based platform for designing and running cognitive experiments in indoor-environment research.* arXiv:2612.03842. https://doi.org/10.48550/arXiv.2612.03842 | preprint | [synapse-platform/paper](https://github.com/tomarp/synapse-platform/tree/main/paper) |
+| Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Wrist skin temperature as a within-person indicator of thermal preference: pre-specified tests in three field cohorts and implications for occupant-centric control.* | manuscript in preparation | [`results_paper/`](results_paper/) |
 
 ## Repository
 
@@ -45,6 +51,7 @@ This repository is the home of the study: it brings together its code, publicati
 |---|---|
 | [`curation/`](curation/) | Curation pipeline from the raw recordings to the published BIDS dataset, integrity tests and the register of curation decisions |
 | [`data_descriptor/`](data_descriptor/) | Technical validation: figures, tables and numbers of the Data Descriptor, reproducible from the published dataset |
+| [`results_paper/`](results_paper/) | Analysis code of the results article: registered laboratory pipeline, pre-specified field plans (`REPLICATION_PLAN.md`, `VALIDATION_PLAN.md`) and the report |
 | [`assets/`](assets/) | Study logo |
 
 Each folder has its own README with setup and usage.
@@ -69,7 +76,7 @@ Puneet Tomar<sup>1,2</sup> ([ORCID](https://orcid.org/0000-0002-5168-5471)) · T
 <sup>1</sup> Environmental Applied Physics Lab at CIRIAF, Department of Engineering, University of Perugia, Italy ·
 <sup>2</sup> Department of Environmental and Resource Engineering, Technical University of Denmark, Denmark
 
-Questions and issues: please open a [GitHub issue](https://github.com/tomarp/synapse-study/issues).
+Questions and issues: please open a [GitHub issue](https://github.com/tomarp/synapse-project/issues).
 
 ## Licence
 
