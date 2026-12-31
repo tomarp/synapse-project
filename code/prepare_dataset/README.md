@@ -31,7 +31,7 @@ SYNAPSE_BIDS_ROOT=/path/to/SYNAPSE_dataset .venv/bin/python -m pytest tests
 
 | File | Content |
 |---|---|
-| `decisions.yaml` | **Register of every non-measured fact and every correction** (D01–D28) with its basis (investigator, data-derived, literature, convention, unavailable) and evidence. Copied into the dataset (`sourcedata/decisions.yaml`). |
+| `decisions.yaml` | **Register of every non-measured fact and every correction** (D01–D29) with its basis (investigator, data-derived, literature, convention, unavailable) and evidence. Copied into the dataset (`sourcedata/decisions.yaml`). |
 | `sessions.tsv` | Transcription of the operator log (one row per participant-session), with corrections labelled by decision ID |
 | `eeg_assignment.tsv` | Which raw EEG file content (and time window) belongs to which participant-session, with evidence |
 | `visual_item_review.tsv` | Key-validity rating of the AI-generated visual-task images (one rater) |

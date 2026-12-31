@@ -18,9 +18,12 @@ temperature around them?
 **Run.**
 
 ```bash
-python run_analysis.py                    # blind mode: field outcomes permuted within participants
-SYNAPSE_REPLICATION_UNBLIND=1 SYNAPSE_VALIDATION_UNBLIND=1 python run_analysis.py   # unblinded, writes the report
+python run_analysis.py                    # blind mode: field outcomes permuted within participants, no report
+SYNAPSE_REPLICATION_UNBLIND=1 SYNAPSE_VALIDATION_UNBLIND=1 python run_analysis.py --no-report   # unblinded: all analysis tables
 ```
+
+Without `--no-report` the unblinded run also writes the article's numbers, tables and figures; this needs two files of the
+authors' audit trail that are not published (see [`code/README.md`](code/README.md)).
 
 The registered pipeline is run unchanged (byte for byte as committed); `run_analysis.py` only tells it where the
 dataset and the output folder are. How to download the public field datasets (checksums are verified by the code),

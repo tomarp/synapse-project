@@ -200,7 +200,7 @@ Add award → search **{zenodo.GRANT['number']}** → select *{zenodo.GRANT['acr
 ## Step 8 — after publishing
 
 11. Download the zip from Zenodo and check that its MD5 is the one you noted.
-12. Tell me the publication date and the embargo date, so the Data Descriptor and the protocol cite them correctly.
+12. Enter the publication date in the Data Descriptor, the protocol and `CITATION.cff`.
 
 """
     GUIDE.write_text(guide)

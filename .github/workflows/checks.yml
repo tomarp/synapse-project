@@ -1,0 +1,28 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Registered pipeline and frozen validation code are unchanged
+        working-directory: studies/wrist_temperature_bae/code
+        run: |
+          (cd registered_pipeline && sha256sum --check ../registered_pipeline.sha256)
+          sha256sum --check validation_frozen.sha256
+      - name: All Python files compile
+        run: python -m compileall -q code studies
+      - name: No data or manuscript files are tracked
+        run: |
+          ! git ls-files | grep -E '^data/[^R]|/manuscript/|^admin/|^archive/|\.(vhdr|eeg|avi|parquet)$'

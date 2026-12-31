@@ -13,4 +13,3 @@ scipy==1.18.1
 statsmodels==0.15.0
 xarray==2026.9.0
 pythermalcomfort==4.8.1
-luxpy==1.12.5
