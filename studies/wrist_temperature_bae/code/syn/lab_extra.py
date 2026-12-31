@@ -21,7 +21,7 @@ def run() -> pd.DataFrame:
         if len(rest) < 3 or work.empty:
             continue
         t_end = rest.t_mid.max()
-        tail = rest[rest.t_mid >= t_end - 120]
+        tail = rest[rest.t_mid > t_end - 120]                      # the last two 1-min windows
         slope = np.polyfit((rest.t_mid - rest.t_mid.min()) / 60, rest.skin_temp, 1)[0]
         rows.append(dict(participant_id=g.participant_id.iloc[0], whole=work.skin_temp.mean() - rest.skin_temp.mean(),
                          tail=work.skin_temp.mean() - tail.skin_temp.mean(), rest_slope=slope))

@@ -42,7 +42,7 @@ synapse-project/
 └── data/                  participant data: not published here (only data/README.md)
 ```
 
-Every study runs the same chain with one command:
+Every study starts from the published dataset and has one entry point:
 
 ```
 Zenodo dataset (data/dataset/)  ──(studies/<article>/run_analysis.py)──►  numbers, tables and figures of the article
@@ -84,8 +84,9 @@ python3.12 -m venv .venv && .venv/bin/pip install -r studies/data_descriptor_sda
 .venv/bin/python studies/data_descriptor_sdata/run_analysis.py
 ```
 
-Each study's README gives its requirements and options; [`code/prepare_dataset/`](code/prepare_dataset/) documents how
-the dataset was built from the raw recordings.
+Each study's README gives its requirements, its options and what else it needs: the platform article uses the platform
+repository, and the wrist-temperature study uses three public field datasets. [`code/prepare_dataset/`](code/prepare_dataset/)
+documents how the dataset was built from the raw recordings.
 
 ## How to cite
 
