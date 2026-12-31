@@ -11,7 +11,7 @@ temperature around them?
 | Part | Plan | Data |
 |---|---|---|
 | Laboratory, registered | `code/registered_pipeline/` (plan `7b7c552`, pipeline `2174976`; files checked against `code/registered_pipeline.sha256`) | SYNAPSE dataset |
-| Field test 1, pre-specified | `code/REPLICATION_PLAN.md` (`c6e728c`, frozen in blind mode `3c3d263`) | Tartarini et al. (2022), Singapore |
+| Field test 1, pre-specified | `code/REPLICATION_PLAN.md` (`00cb2ab`, frozen in blind mode `ce71527`) | Tartarini et al. (2022), Singapore |
 | Field tests 2 and 3, pre-specified | `code/VALIDATION_PLAN.md` | Liu et al. (2019), Bay Area; ENTH (Quintana et al. 2021), Singapore campus |
 | Exploratory and post hoc | labelled as such in the code and the article | all of the above |
 

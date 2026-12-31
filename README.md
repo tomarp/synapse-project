@@ -69,8 +69,8 @@ authors' machines ([`.gitignore`](.gitignore) lists them).
 | Tomar, P., Dave, T., Wargocki, P. & Pisello, A. L. *Wrist skin temperature as a within-person indicator of thermal preference: pre-specified tests in three field cohorts and implications for occupant-centric control.* | In preparation | [`studies/wrist_temperature_bae/`](studies/wrist_temperature_bae/) |
 
 The results article's analysis plans were committed to this repository before the outcomes were examined: the
-laboratory plan (`7b7c552`) and frozen pipeline (`2174976`), and the plan for the first field cohort (`c6e728c`, frozen in
-blind mode in `3c3d263`). The registered pipeline is kept unchanged in
+laboratory plan (`7b7c552`) and frozen pipeline (`2174976`), and the plan for the first field cohort (`00cb2ab`, frozen in
+blind mode in `ce71527`). The registered pipeline is kept unchanged in
 [`studies/wrist_temperature_bae/code/registered_pipeline/`](studies/wrist_temperature_bae/code/registered_pipeline/) and checked against
 [`registered_pipeline.sha256`](studies/wrist_temperature_bae/code/registered_pipeline.sha256).
 

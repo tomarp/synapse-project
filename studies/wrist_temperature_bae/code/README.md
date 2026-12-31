@@ -7,7 +7,7 @@ pre-specified tests in three field cohorts and implications for occupant-centric
 |---|---|---|
 | Laboratory (L), registered | `syn/registered.py`, `registered_pipeline/` | Runs the frozen blind pipeline (plan `7b7c552`, pipeline `2174976`; files verified against `registered_pipeline.sha256`) |
 | Laboratory (L), within occupants (exploratory) | `syn/lab.py` | Vote table, participant contrasts (exact sign-flip), within-occupant double differences (exact permutation), crossover estimates |
-| Singapore cohort (S), plan 1 (pre-specified) | `syn/replication.py`, `REPLICATION_PLAN.md` | Tartarini et al. (2022): plan committed (`c6e728c`) before the outcome was opened; code frozen in blind mode (`3c3d263`) |
+| Singapore cohort (S), plan 1 (pre-specified) | `syn/replication.py`, `REPLICATION_PLAN.md` | Tartarini et al. (2022): plan committed (`00cb2ab`) before the outcome was opened; code frozen in blind mode (`ce71527`) |
 | Singapore cohort (S), exploratory | `syn/replication_extra.py`, `syn/field_explore.py` | Near-body control, exclusion flow, sensor ladder, ambient/skin-specific decomposition, one-stage model, plan-2 estimators applied to S |
 | Bay Area (B) and campus (E) cohorts, plan 2 (pre-specified) | `syn/validation.py`, `VALIDATION_PLAN.md` | Liu et al. (2019) and ENTH (Quintana et al. 2021): plan committed (`a25a40e`) before any row was opened; frozen in blind mode (`8152ea4`); `run.py` checks the file against the frozen hash (`validation_frozen.sha256`) |
 | Display data | `syn/cohorts.py`, `syn/decomp_null.py`, `syn/lab_extra.py` | Descriptive per-participant slopes and share curves; post hoc simulations of what the decomposition can detect; laboratory sensor-settling check |
@@ -18,6 +18,10 @@ The audit trail of plan 2 (plan, data checksums, frozen code, blind outputs, bli
 local git repository of the authors (`.cache/results_final/prespec/` in the project folder; commits `a25a40e`, `8152ea4`,
 `7bb2782`). It is not published here, so for plan 2 the order of plan, freeze and unblinding cannot be checked from this
 repository alone. The plan says that its SHA-256 would be timestamped with OpenTimestamps; this was not done.
+
+On 2026-12-31 the attribution lines of four commit messages were edited, which changed the hashes of the commits from
+2026-11-16 on. Files, dates and titles are unchanged. The commits of plan 1 were `c6e728c` (plan, now `00cb2ab`) and `3c3d263`
+(freeze in blind mode, now `ce71527`); the commits of the registered laboratory plan are not affected.
 
 What can be reproduced from this repository: all analysis tables, from the published SYNAPSE dataset and the public field
 datasets. The report step (`numbers.tex`, tables, figures) also reads two files of the audit trail, and stops with a
